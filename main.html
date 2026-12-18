@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Solid Olive Right Rail */
+      --rail-w: 230px;
+      --olive-rail: #3E501F;
+      --olive-rail-dark: #314018;
+      --olive-rail-border: rgba(250, 249, 245, 0.16);
+      --rail-ink: #F7F6F0;
+      --rail-muted: rgba(247, 246, 240, 0.68);
+      --ochre: #D9A84E;
+
+      /* Editorial Multi-Color Bands */
+      --band-cream: #FAF9F5;
+      --band-sage: #EEF3E6;
+      --band-sand: #F5F0E6;
+      --band-slate: #EDF2F5;
+      --band-stone: #F3EDE7;
+
+      /* Text & Accents */
+      --ink: #181815;
+      --ink-soft: #4A4A43;
+      --ink-muted: #6E6D64;
+      --accent-olive: #4A5D23;
+      --accent-terracotta: #9E3D26;
+      --accent-slate: #2B5B73;
+      --hairline: rgba(24, 24, 21, 0.11);
+
+      /* Fonts */
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--band-cream);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-olive);
+      text-decoration: underline;
+      text-decoration-color: rgba(74, 93, 35, 0.35);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover {
+      color: var(--accent-terracotta);
+      text-decoration-color: var(--accent-terracotta);
+    }
+
+    /* ================= FIXED RIGHT SOLID OLIVE RAIL ================= */
+    .right-rail {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: var(--rail-w);
+      height: 100vh;
+      background: var(--olive-rail);
+      color: var(--rail-ink);
+      border-left: 1px solid var(--olive-rail-dark);
+      padding: 28px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden; /* Strictly non-scrollable */
+      z-index: 50;
+    }
+
+    /* Subtle ochre vertical reading progress hairline along left edge of rail */
+    .rail-progress-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .rail-progress-bar {
+      width: 100%;
+      height: 0%;
+      background: var(--ochre);
+      transition: height 0.08s linear;
+    }
+
+    .rail-identity {
+      border-bottom: 1px solid var(--olive-rail-border);
+      padding-bottom: 16px;
+    }
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(217, 168, 78, 0.65);
+      color: var(--ochre);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .rail-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--rail-ink);
+      line-height: 1.25;
+    }
+    .rail-role {
+      font-size: 12px;
+      color: var(--rail-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .rail-nav {
+      list-style: none;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rail-nav a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6px 8px;
+      color: var(--rail-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .rail-nav a .nav-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.7;
+    }
+    .rail-nav a:hover {
+      color: var(--rail-ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .rail-nav a.active {
+      color: var(--rail-ink);
+      font-weight: 500;
+      border-left-color: var(--ochre);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .rail-nav a.active .nav-idx {
+      color: var(--ochre);
+      opacity: 1;
+    }
+
+    .rail-footer {
+      border-top: 1px solid var(--olive-rail-border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rail-cv-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      background: var(--ochre);
+      color: #1A1F0D;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: opacity 0.15s ease;
+    }
+    .rail-cv-btn:hover {
+      opacity: 0.9;
+      color: #1A1F0D;
+    }
+    .rail-copy-email {
+      background: transparent;
+      border: 1px solid var(--olive-rail-border);
+      color: var(--rail-ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 8px;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .rail-copy-email:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .rail-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+    }
+    .rail-socials a {
+      color: var(--rail-muted);
+      text-decoration: none;
+    }
+    .rail-socials a:hover { color: var(--ochre); }
+
+    /* Mobile floating Menu button (zero top header bar) */
+    .mobile-menu-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 60;
+      background: var(--olive-rail);
+      color: var(--rail-ink);
+      border: 1px solid rgba(217, 168, 78, 0.45);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    .mobile-close-btn {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: var(--rail-ink);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 21, 0.42);
+      z-index: 45;
+    }
+    .mobile-backdrop.open { display: block; }
+
+    /* ================= MAIN SCROLLABLE CONTENT ================= */
+    main {
+      margin-right: var(--rail-w);
+    }
+
+    .band {
+      padding: 58px 48px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .band-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .band-cream { background: var(--band-cream); }
+    .band-sage  { background: var(--band-sage); }
+    .band-sand  { background: var(--band-sand); }
+    .band-slate { background: var(--band-slate); }
+    .band-stone { background: var(--band-stone); }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-terracotta);
+      font-weight: 500;
+    }
+
+    /* ================= 01 ABOUT / HERO ================= */
+    #about { padding-top: 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 164px;
+      gap: 36px;
+      align-items: start;
+    }
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .hero-subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--accent-olive);
+      font-weight: 500;
+    }
+    .hero-meta {
+      margin-top: 3px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .hero-bio {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink-soft);
+    }
+    .hero-focus {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-left: 3px solid var(--accent-terracotta);
+      background: rgba(158, 61, 38, 0.05);
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .hero-links {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 14px;
+      align-items: center;
+    }
+    .inline-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent-olive);
+      text-decoration: underline;
+      text-decoration-color: rgba(74, 93, 35, 0.35);
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .inline-btn:hover { color: var(--accent-terracotta); }
+
+    .portrait-wrap {
+      width: 164px;
+      height: 196px;
+      border: 1px solid var(--hairline);
+      background: var(--band-sage);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .portrait-fallback {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      color: var(--accent-olive);
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= 02 UPDATES ================= */
+    .updates-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .update-item {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .update-item.hidden-item { display: none; }
+    .update-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-olive);
+      font-weight: 500;
+    }
+    .update-text { color: var(--ink-soft); }
+    .toggle-more-btn {
+      margin-top: 16px;
+      background: transparent;
+      border: 1px solid rgba(74, 93, 35, 0.35);
+      color: var(--accent-olive);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .toggle-more-btn:hover { background: rgba(74, 93, 35, 0.08); }
+
+    /* ================= 03 PROJECTS ================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .filter-sep {
+      color: var(--ink-muted);
+      margin: 0 4px;
+      font-size: 12px;
+    }
+    .chip-btn {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover { border-color: var(--accent-olive); color: var(--ink); }
+    .chip-btn.active {
+      background: var(--olive-rail);
+      border-color: var(--olive-rail);
+      color: var(--rail-ink);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .entry-row {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .entry-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .entry-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .cat-tag {
+      color: var(--accent-terracotta);
+      background: rgba(158, 61, 38, 0.08);
+      padding: 1px 7px;
+      font-weight: 500;
+    }
+    .entry-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .entry-summary {
+      margin-top: 6px;
+      color: var(--ink-soft);
+      font-size: 14.8px;
+    }
+    .stack-line {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-slate);
+    }
+    .action-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-link, .pill-toggle {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 3px 9px;
+      border: 1px solid rgba(74, 93, 35, 0.3);
+      background: rgba(74, 93, 35, 0.04);
+      color: var(--accent-olive);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill-link:hover, .pill-toggle:hover, .pill-toggle.open {
+      background: var(--olive-rail);
+      border-color: var(--olive-rail);
+      color: var(--rail-ink);
+    }
+    .drawer-box {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.65);
+      border-left: 2px solid var(--accent-olive);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .drawer-box.open { display: block; }
+    .bibtex-pre {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    /* ================= 04 RESEARCH / WRITING ================= */
+    .authors-line {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .authors-line strong { color: var(--ink); font-weight: 600; }
+
+    /* ================= 05 EXPERIENCE ================= */
+    .exp-row {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .exp-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-period {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-slate);
+      padding-top: 3px;
+    }
+    .exp-role {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 15.5px;
+    }
+    .exp-org {
+      font-size: 14px;
+      color: var(--accent-olive);
+      margin-top: 2px;
+    }
+    .exp-desc {
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= 06 COURSEWORK & SKILLS ================= */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .sub-heading {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-terracotta);
+      margin-bottom: 12px;
+    }
+    .course-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .course-list li {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      display: flex;
+      gap: 10px;
+    }
+    .course-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-olive);
+      min-width: 56px;
+    }
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .skill-group-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .skill-group-items {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    /* ================= 07 CONTACT & FOOTER ================= */
+    .contact-note {
+      color: var(--ink-soft);
+      max-width: 640px;
+    }
+    .availability-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border: 1px solid rgba(74, 93, 35, 0.35);
+      background: rgba(74, 93, 35, 0.07);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-olive);
+    }
+    .contact-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 14.5px;
+    }
+    .page-footer {
+      margin-top: 38px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ================= RESPONSIVE (<= 900px) ================= */
+    @media (max-width: 900px) {
+      main { margin-right: 0; }
+      .band { padding: 44px 22px; }
+      #about { padding-top: 56px; }
+
+      .mobile-menu-btn { display: block; }
+      .mobile-close-btn { display: block; }
+
+      .right-rail {
+        transform: translateX(100%);
+        transition: transform 0.22s ease;
+        width: 250px;
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+      }
+      .right-rail.open { transform: translateX(0); }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .portrait-wrap { order: -1; width: 128px; height: 152px; }
+      .hero-name { font-size: 32px; }
+      .exp-row, .course-grid { grid-template-columns: 1fr; gap: 8px; }
+      .update-item { grid-template-columns: 84px 1fr; gap: 10px; }
+    }
+
+    /* ================= CLEAN PRINT STYLESHEET ================= */
+    @media print {
+      .right-rail, .mobile-menu-btn, .mobile-backdrop, .filter-bar, .toggle-more-btn {
+        display: none !important;
+      }
+      main { margin-right: 0; }
+      .band {
+        background: #fff !important;
+        padding: 18px 0;
+        border-bottom: 1px solid #ddd;
+        break-inside: avoid;
+      }
+      body { font-size: 11pt; color: #000; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile-only floating Menu button (no top header bar) -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">Menu</button>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <!-- Fixed, Non-Scrollable Solid Olive Right Navigation Rail -->
+  <aside class="right-rail" id="rightRail" aria-label="Primary navigation">
+    <div class="rail-progress-track">
+      <div class="rail-progress-bar" id="railProgress"></div>
+    </div>
+    <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close navigation">&times;</button>
+
+    <div class="rail-identity">
+      <div class="monogram" id="railMonogram"></div>
+      <div class="rail-name" id="railName"></div>
+      <div class="rail-role" id="railRole"></div>
+    </div>
+
+    <ul class="rail-nav" id="railNav"></ul>
+
+    <div class="rail-footer">
+      <a class="rail-cv-btn" id="railCvBtn" href="#" target="_blank" rel="noopener">Resume / CV (PDF)</a>
+      <button class="rail-copy-email" id="railEmailBtn" title="Click to copy email"></button>
+      <div class="rail-socials" id="railSocials"></div>
+    </div>
+  </aside>
+
+  <!-- Main Scrollable Portfolio -->
+  <main id="appMain"></main>
+
+  <!-- 1. Load your separate details file first -->
+  <script src="data.js"></script>
+
+  <!-- 2. Populate the page dynamically from window.PORTFOLIO_DATA -->
+  <script>
+    (function () {
+      const data = window.PORTFOLIO_DATA;
+      if (!data) {
+        document.getElementById("appMain").innerHTML =
+          '<section class="band band-cream"><div class="band-inner"><p>Could not load <code>data.js</code>. Make sure <code>data.js</code> is in the same folder as <code>main.html</code>.</p></div></section>';
+        return;
+      }
+
+      const esc = (str = "") =>
+        String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      const p = data.profile;
+      document.title = `${p.name} — Portfolio`;
+
+      // Populate Right Olive Rail identity & footer
+      document.getElementById("railMonogram").textContent = p.monogram || p.name.slice(0, 2).toUpperCase();
+      document.getElementById("railName").textContent = p.name;
+      document.getElementById("railRole").textContent = `${p.role} · ${p.college}`;
+
+      const cvBtn = document.getElementById("railCvBtn");
+      if (p.resumeUrl) {
+        cvBtn.href = p.resumeUrl;
+      } else {
+        cvBtn.style.display = "none";
+      }
+
+      const railEmailBtn = document.getElementById("railEmailBtn");
+      railEmailBtn.textContent = p.email;
+      railEmailBtn.addEventListener("click", () => copyText(p.email, railEmailBtn, p.email));
+
+      document.getElementById("railSocials").innerHTML = (p.links || [])
+        .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
+        .join("");
+
+      // Determine active sections (auto-hides empty optional arrays)
+      const sections = [
+        { id: "about",      label: "About",      band: "band-cream", show: true },
+        { id: "updates",    label: "Updates",    band: "band-sage",  show: Array.isArray(data.updates) && data.updates.length > 0 },
+        { id: "projects",   label: "Projects",   band: "band-cream", show: Array.isArray(data.projects) && data.projects.length > 0 },
+        { id: "research",   label: "Writing",    band: "band-sand",  show: Array.isArray(data.research) && data.research.length > 0 },
+        { id: "experience", label: "Experience", band: "band-slate", show: Array.isArray(data.experience) && data.experience.length > 0 },
+        { id: "coursework", label: "Coursework", band: "band-cream", show: data.coursework && ((data.coursework.courses?.length || 0) + (data.coursework.skills?.length || 0) > 0) },
+        { id: "contact",    label: "Contact",    band: "band-stone", show: true }
+      ].filter((s) => s.show);
+
+      // Build Right Rail Nav Links
+      const railNav = document.getElementById("railNav");
+      railNav.innerHTML = sections
+        .map((s, idx) => {
+          const num = String(idx + 1).padStart(2, "0");
+          return `<li><a href="#${s.id}" data-section="${s.id}"><span class="nav-idx">${num}</span><span>${s.label}</span></a></li>`;
+        })
+        .join("");
+
+      const numOf = (id) => {
+        const idx = sections.findIndex((s) => s.id === id);
+        return String(idx + 1).padStart(2, "0");
+      };
+
+      // Highlight user's own name inside co-author strings
+      const formatAuthors = (authors = "") => {
+        const safe = esc(authors);
+        const safeName = esc(p.name);
+        return safe.replaceAll(safeName, `<strong>${safeName}</strong>`);
+      };
+
+      // Build Main Sections HTML
+      const htmlParts = [];
+
+      // 01 ABOUT
+      const photoMarkup = p.photo
+        ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'portrait-fallback\\'>${esc(p.monogram || p.name.slice(0,2))}</span>';" />`
+        : `<span class="portrait-fallback">${esc(p.monogram || p.name.slice(0, 2))}</span>`;
+
+      htmlParts.push(`
+        <section class="band band-cream" id="about">
+          <div class="band-inner hero-grid">
+            <div>
+              <h1 class="hero-name">${esc(p.name)}</h1>
+              <div class="hero-subtitle">${esc(p.role)}</div>
+              <div class="hero-meta">${esc(p.college)} · ${esc(p.batch)} · ${esc(p.location)}</div>
+              <div class="hero-bio">
+                ${(p.bio || []).map((para) => `<p>${esc(para)}</p>`).join("")}
+              </div>
+              ${p.focusLine ? `<div class="hero-focus">${esc(p.focusLine)}</div>` : ""}
+              <div class="hero-links">
+                <button class="inline-btn" id="heroCopyEmail">${esc(p.email)}</button>
+                ${p.resumeUrl ? `<a href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">Resume (PDF)</a>` : ""}
+                ${(p.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+              </div>
+            </div>
+            <div class="portrait-wrap">${photoMarkup}</div>
+          </div>
+        </section>
+      `);
+
+      // 02 UPDATES
+      if (sections.some((s) => s.id === "updates")) {
+        const hasExtra = data.updates.length > 4;
+        htmlParts.push(`
+          <section class="band band-sage" id="updates">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-num">${numOf("updates")}</span> Updates</h2>
+              </div>
+              <ul class="updates-list" id="updatesList">
+                ${data.updates
+                  .map((u, i) => `
+                    <li class="update-item ${i >= 4 ? "hidden-item" : ""}">
+                      <span class="update-date">${esc(u.date)}</span>
+                      <span class="update-text">${esc(u.text)}</span>
+                    </li>`)
+                  .join("")}
+              </ul>
+              ${hasExtra ? `<button class="toggle-more-btn" id="toggleUpdatesBtn">Show earlier (${data.updates.length - 4})</button>` : ""}
+            </div>
+          </section>
+        `);
+      }
+
+      // 03 PROJECTS
+      if (sections.some((s) => s.id === "projects")) {
+        const categories = [...new Set(data.projects.map((pr) => pr.category).filter(Boolean))];
+        htmlParts.push(`
+          <section class="band band-cream" id="projects">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-num">${numOf("projects")}</span> Projects</h2>
+                <div class="filter-bar">
+                  <div class="filter-group" id="scopeFilters">
+                    <button class="chip-btn active" data-scope="selected">Selected</button>
+                    <button class="chip-btn" data-scope="all">All (${data.projects.length})</button>
+                  </div>
+                  ${categories.length > 1 ? `
+                    <span class="filter-sep">/</span>
+                    <div class="filter-group" id="catFilters">
+                      <button class="chip-btn active" data-cat="All">All</button>
+                      ${categories.map((c) => `<button class="chip-btn" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+                    </div>` : ""}
+                </div>
+              </div>
+              <div class="item-list" id="projectsList"></div>
+            </div>
+          </section>
+        `);
+      }
+
+      // 04 RESEARCH / WRITING
+      if (sections.some((s) => s.id === "research")) {
+        htmlParts.push(`
+          <section class="band band-sand" id="research">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-num">${numOf("research")}</span> Research &amp; Writing</h2>
+              </div>
+              <div class="item-list">
+                ${data.research
+                  .map((r, idx) => `
+                    <article class="entry-row">
+                      <div class="entry-meta-line">
+                        <span class="cat-tag">${esc(r.venue)}</span>
+                        <span>${esc(r.year)}</span>
+                      </div>
+                      <h3 class="entry-title">${esc(r.title)}</h3>
+                      ${r.authors ? `<div class="authors-line">${formatAuthors(r.authors)}</div>` : ""}
+                      ${r.tldr ? `<p class="entry-summary">${esc(r.tldr)}</p>` : ""}
+                      <div class="action-row">
+                        ${r.abstract ? `<button class="pill-toggle" data-drawer="abs-${idx}">[Abstract]</button>` : ""}
+                        ${r.bibtex ? `<button class="pill-toggle" data-drawer="bib-${idx}">[BibTeX]</button>` : ""}
+                        ${(r.links || []).map((l) => `<a class="pill-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                      </div>
+                      ${r.abstract ? `<div class="drawer-box" id="abs-${idx}">${esc(r.abstract)}</div>` : ""}
+                      ${r.bibtex ? `
+                        <div class="drawer-box" id="bib-${idx}">
+                          <pre class="bibtex-pre">${esc(r.bibtex)}</pre>
+                          <button class="toggle-more-btn copy-bib-btn" data-bib-idx="${idx}">Copy BibTeX</button>
+                        </div>` : ""}
+                    </article>`)
+                  .join("")}
+              </div>
+            </div>
+          </section>
+        `);
+      }
+
+      // 05 EXPERIENCE
+      if (sections.some((s) => s.id === "experience")) {
+        htmlParts.push(`
+          <section class="band band-slate" id="experience">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-num">${numOf("experience")}</span> Experience &amp; Campus Roles</h2>
+              </div>
+              <div class="item-list">
+                ${data.experience
+                  .map((e) => `
+                    <div class="exp-row">
+                      <div class="exp-period">${esc(e.period)}</div>
+                      <div>
+                        <div class="exp-role">${esc(e.role)}</div>
+                        <div class="exp-org">${esc(e.org)}</div>
+                        <p class="exp-desc">${esc(e.description)}</p>
+                      </div>
+                    </div>`)
+                  .join("")}
+              </div>
+            </div>
+          </section>
+        `);
+      }
+
+      // 06 COURSEWORK & SKILLS
+      if (sections.some((s) => s.id === "coursework")) {
+        htmlParts.push(`
+          <section class="band band-cream" id="coursework">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title"><span class="section-num">${numOf("coursework")}</span> Coursework &amp; Tools</h2>
+              </div>
+              <div class="course-grid">
+                <div>
+                  <div class="sub-heading">Selected Courses</div>
+                  <ul class="course-list">
+                    ${(data.coursework.courses || [])
+                      .map((c) => `<li><span class="course-code">${esc(c.code)}</span><span>${esc(c.name)}</span></li>`)
+                      .join("")}
+                  </ul>
+                </div>
+                <div>
+                  <div class="sub-heading">Technical Stack</div>
+                  <div class="skills-list">
+                    ${(data.coursework.skills || [])
+                      .map((sk) => `
+                        <div>
+                          <div class="skill-group-name">${esc(sk.group)}</div>
+                          <div class="skill-group-items">${esc(sk.items)}</div>
+                        </div>`)
+                      .join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `);
+      }
+
+      // 07 CONTACT & FOOTER
+      htmlParts.push(`
+        <section class="band band-stone" id="contact">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title"><span class="section-num">${numOf("contact")}</span> Contact</h2>
+            </div>
+            <p class="contact-note">${esc(data.contact?.note || "")}</p>
+            ${data.contact?.availability ? `<div class="availability-pill">${esc(data.contact.availability)}</div>` : ""}
+            <div class="contact-actions">
+              <button class="inline-btn" id="contactCopyEmail">${esc(p.email)}</button>
+              ${p.resumeUrl ? `<a href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">Resume (PDF)</a>` : ""}
+              ${(p.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+            </div>
+            <footer class="page-footer">
+              <span>&copy; ${new Date().getFullYear()} ${esc(p.name)}</span>
+              <span>Last updated: ${esc(p.lastUpdated || "")}</span>
+            </footer>
+          </div>
+        </section>
+      `);
+
+      document.getElementById("appMain").innerHTML = htmlParts.join("");
+
+      // ================= INTERACTIVE BEHAVIORS =================
+      function copyText(text, btn, originalLabel) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => flashCopied(btn, originalLabel));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          flashCopied(btn, originalLabel);
+        }
+      }
+      function flashCopied(btn, originalLabel) {
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = originalLabel), 1400);
+      }
+
+      const heroEmail = document.getElementById("heroCopyEmail");
+      if (heroEmail) heroEmail.addEventListener("click", () => copyText(p.email, heroEmail, p.email));
+
+      const contactEmail = document.getElementById("contactCopyEmail");
+      if (contactEmail) contactEmail.addEventListener("click", () => copyText(p.email, contactEmail, p.email));
+
+      // Updates show-more toggle
+      const toggleUpdatesBtn = document.getElementById("toggleUpdatesBtn");
+      if (toggleUpdatesBtn) {
+        let expanded = false;
+        toggleUpdatesBtn.addEventListener("click", () => {
+          expanded = !expanded;
+          document.querySelectorAll("#updatesList .update-item").forEach((el, idx) => {
+            if (idx >= 4) el.classList.toggle("hidden-item", !expanded);
+          });
+          toggleUpdatesBtn.textContent = expanded
+            ? "Show less"
+            : `Show earlier (${data.updates.length - 4})`;
+        });
+      }
+
+      // Projects rendering & filtering
+      const projectsList = document.getElementById("projectsList");
+      if (projectsList) {
+        let activeScope = "selected";
+        let activeCat = "All";
+
+        function renderProjects() {
+          const filtered = data.projects.filter((pr) => {
+            const scopeMatch = activeScope === "all" || pr.selected;
+            const catMatch = activeCat === "All" || pr.category === activeCat;
+            return scopeMatch && catMatch;
+          });
+
+          if (!filtered.length) {
+            projectsList.innerHTML = '<p style="color: var(--ink-muted); font-size: 14px;">No projects match this filter.</p>';
+            return;
+          }
+
+          projectsList.innerHTML = filtered
+            .map((pr, idx) => `
+              <article class="entry-row">
+                <div class="entry-meta-line">
+                  ${pr.category ? `<span class="cat-tag">${esc(pr.category)}</span>` : ""}
+                  <span>${esc(pr.year)}</span>
+                </div>
+                <h3 class="entry-title">${esc(pr.title)}</h3>
+                <p class="entry-summary">${esc(pr.summary)}</p>
+                ${pr.stack?.length ? `<div class="stack-line">${pr.stack.map(esc).join(" · ")}</div>` : ""}
+                <div class="action-row">
+                  ${pr.details ? `<button class="pill-toggle" data-drawer="proj-det-${idx}">[Details]</button>` : ""}
+                  ${(pr.links || []).map((l) => `<a class="pill-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                </div>
+                ${pr.details ? `<div class="drawer-box" id="proj-det-${idx}">${esc(pr.details)}</div>` : ""}
+              </article>`)
+            .join("");
+        }
+
+        renderProjects();
+
+        document.querySelectorAll("#scopeFilters .chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#scopeFilters .chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeScope = btn.dataset.scope;
+            renderProjects();
+          });
+        });
+
+        document.querySelectorAll("#catFilters .chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#catFilters .chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeCat = btn.dataset.cat;
+            renderProjects();
+          });
+        });
+      }
+
+      // Delegated toggles for [Details], [Abstract], [BibTeX], and Copy BibTeX
+      document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest(".pill-toggle");
+        if (toggleBtn) {
+          const target = document.getElementById(toggleBtn.dataset.drawer);
+          if (target) {
+            target.classList.toggle("open");
+            toggleBtn.classList.toggle("open");
+          }
+          return;
+        }
+        const bibBtn = e.target.closest(".copy-bib-btn");
+        if (bibBtn) {
+          const item = data.research[Number(bibBtn.dataset.bibIdx)];
+          if (item?.bibtex) copyText(item.bibtex, bibBtn, "Copy BibTeX");
+        }
+      });
+
+      // Scroll-spy & ochre reading progress hairline
+      const navLinks = Array.from(document.querySelectorAll("#railNav a"));
+      const sectionEls = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
+      const progressBar = document.getElementById("railProgress");
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+        progressBar.style.height = pct + "%";
+
+        let currentId = sectionEls[0]?.id;
+        for (const sec of sectionEls) {
+          if (sec.getBoundingClientRect().top <= 160) currentId = sec.id;
+        }
+        if (maxScroll - scrollTop < 40 && sectionEls.length) {
+          currentId = sectionEls[sectionEls.length - 1].id;
+        }
+        navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === currentId));
+      }
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Mobile drawer controls
+      const rail = document.getElementById("rightRail");
+      const backdrop = document.getElementById("mobileBackdrop");
+      const openDrawer = () => { rail.classList.add("open"); backdrop.classList.add("open"); };
+      const closeDrawer = () => { rail.classList.remove("open"); backdrop.classList.remove("open"); };
+
+      document.getElementById("mobileMenuBtn").addEventListener("click", openDrawer);
+      document.getElementById("mobileCloseBtn").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      navLinks.forEach((a) => a.addEventListener("click", closeDrawer));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+    })();
+  </script>
+</body>
+</html>
