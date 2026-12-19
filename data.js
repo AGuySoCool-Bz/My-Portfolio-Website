@@ -18,10 +18,9 @@ window.PORTFOLIO_DATA = {
 
     // Each string in `bio` becomes a paragraph in the About section
     bio: [
-      "I am a second-year undergraduate studying Data Science and Engineering at IISER Bhopal. My interests sit at the intersection of systems programming, applied machine learning, and developer tools.",
-      "Outside coursework, I enjoy building small compilers, contributing to open-source tooling, and writing clear technical notes on concepts I learn along the way."
+      "I am a second-year undergraduate studying Data Science and Engineering at IISER Bhopal. My interests sit at the intersection of programming, machine learning and data science. Along with that I enjoy pursuing Quantum Physics and Mathematics. I eventually want to pursue a career in research and development in the field of Machine Learning and Quantum Computing.",
     ],
-    focusLine: "Currently exploring: how lightweight local inference and better memory layouts can make ML tools faster on consumer hardware.",
+    focusLine: "Currently working under Prof. Dr. Vivek Deulkar on Reinforcement Learning and Deep Learning based projects.",
 
     links: [
       { label: "GitHub", url: "https://github.com/AGuySoCool-Bz/" },
@@ -135,16 +134,16 @@ window.PORTFOLIO_DATA = {
   // Coursework & Technical Stack
   coursework: {
     courses: [
-      { code: "CS201", name: "Data Structures & Algorithms", term: "Fall 2026" },
-      { code: "CS203", name: "Computer Organization & Architecture", term: "Fall 2026" },
-      { code: "CS205", name: "Discrete Mathematics & Graph Theory", term: "Fall 2026" },
-      { code: "MA201", name: "Probability & Linear Algebra", term: "Spring 2026" },
-      { code: "CS102", name: "Object-Oriented Programming in C++", term: "Spring 2026" }
+      { code: "DSE255", name: "Data Structures & Algorithms", term: "Fall 2026" },
+      { code: "DSE204", name: "Optimization Techniques", term: "Fall 2026" },
+      { code: "DSE221", name: "Signals and Systems", term: "Fall 2026" },
+      { code: "DSE253", name: "Probability and Random Processes", term: "Fall 2026" },
+      { code: "ECS102", name: "Introduction to Programming", term: "Spring 2026" }
     ],
     skills: [
-      { group: "Languages", items: "C++, Python, C, JavaScript, SQL, Bash" },
-      { group: "Systems & Tools", items: "Linux, Git, CMake, Docker, GDB, Valgrind" },
-      { group: "ML & Data", items: "PyTorch, NumPy, scikit-learn, ONNX Runtime" }
+      { group: "Languages", items: "C++, Python, C, JavaScript, SQL, Bash, HTML" },
+      { group: "Systems & Tools", items: "Linux, Git, Docker, n8n" },
+      { group: "ML & Data", items: "PyTorch, NumPy" }
     ]
   },
 
