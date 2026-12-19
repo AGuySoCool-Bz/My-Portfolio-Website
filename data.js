@@ -39,19 +39,18 @@ window.PORTFOLIO_DATA = {
 
   // Projects (category chips are auto-generated from your `category` values)
   projects: [
-    // {
-    //   title: "TinyKV — Embedded Log-Structured Key-Value Store",
-    //   year: "2026",
-    //   category: "Systems",
-    //   selected: true,
-    //   summary: "An LSM-tree storage engine written from scratch in C++20 supporting range scans, Bloom filters, and WAL recovery.",
-    //   details: "Implemented MemTable with a skip list, SSTable compaction tiers, and CRC32 checksum verification. Benchmarked 85k random writes/sec on a standard laptop SSD with a 1.8x space amplification ratio.",
-    //   stack: ["C++20", "CMake", "POSIX I/O", "GoogleTest"],
-    //   links: [
-    //     { label: "Code", url: "https://github.com/yourusername/tinykv" },
-    //     { label: "Write-up", url: "#" }
-    //   ]
-    // },
+    {
+      title: "Can-I-Bunk-Today? - A simple student attendance predictor",
+      url: "https://can-i-bunk-today.vercel.app/",
+      year: "2026",
+      category: "Web App",
+      selected: true,
+      summary: "A client-side Next.js attendance calculator that checks if you can safely skip your next class while staying above 75%. Enter your attendance and semester end date to get remaining leaves and next-class projections—all in the browser, with no login needed.",
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "ESLint"],
+      links: [
+        { label: "Code", url: "https://github.com/AGuySoCool-Bz/can-i-bunk.git" },
+      ]
+    },
     // {
     //   title: "DocSift — Local Semantic Search for Lecture PDFs",
     //   year: "2026",
@@ -123,12 +122,12 @@ window.PORTFOLIO_DATA = {
     //   org: "Systems Tooling Collective",
     //   description: "Reduced cold-start parsing time by 22% in a CLI log analyzer and added 35 regression tests covering edge-case UTF-8 streams."
     // },
-    // {
-    //   period: "Jan 2026 – Present",
-    //   role: "Core Member — Systems & ML Reading Group",
-    //   org: "Student Technical Society",
-    //   description: "Organize bi-weekly paper discussions covering foundational systems papers (MapReduce, Raft, Bitcask) and modern ML infrastructure."
-    // }
+    {
+      period: "Oct 2026 – Present",
+      role: "Core Member — Website Design and Tech Stack",
+      org: "Student Development Council, IISER Bhopal",
+      description: "To accelerate student growth at IISER Bhopal: placements, careers, leadership, and entrepreneurship."
+    }
   ],
 
   // Coursework & Technical Stack
