@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
     :root {
+      /* Easily adjust circular photo size here */
+      --portrait-size: 195px;
+
       /* Solid Olive Right Rail */
       --rail-w: 230px;
       --olive-rail: #3E501F;
       --olive-rail-dark: #314018;
       --olive-rail-border: rgba(250, 249, 245, 0.16);
       --rail-ink: #F7F6F0;
-      --rail-muted: rgba(247, 246, 240, 0.68);
+      --rail-muted: rgba(247, 246, 240, 0.74);
       --ochre: #D9A84E;
 
       /* Editorial Multi-Color Bands */
@@ -35,22 +38,57 @@
       --accent-slate: #2B5B73;
       --hairline: rgba(24, 24, 21, 0.11);
 
-      /* Fonts */
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      /* Typography: Open Sans for Headings & Navbar, Lato for Descriptive Text */
+      --font-heading: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-body: "Lato", sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       background: var(--band-cream);
       color: var(--ink);
-      line-height: 1.65;
-      font-size: 15.5px;
+      line-height: 1.68;
+      font-size: clamp(15px, 1.15vw, 16px);
+      max-width: 100%;
+      overflow-x: clip;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, pre, code {
+      font-family: var(--font-body);
+    }
+
+    /* Keep all headings in Open Sans */
+    h1, h2, h3, h4,
+    .hero-name,
+    .section-title,
+    .entry-title,
+    .sub-heading,
+    .portrait-fallback {
+      font-family: var(--font-heading);
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
     }
 
     a {
@@ -65,25 +103,30 @@
       text-decoration-color: var(--accent-terracotta);
     }
 
-    /* ================= FIXED RIGHT SOLID OLIVE RAIL ================= */
+    /* ================= FIXED RIGHT SOLID OLIVE RAIL (UNCHANGED FONT) ================= */
     .right-rail {
+      font-family: var(--font-heading);
       position: fixed;
       top: 0;
       right: 0;
       width: var(--rail-w);
       height: 100vh;
+      height: 100dvh;
       background: var(--olive-rail);
       color: var(--rail-ink);
       border-left: 1px solid var(--olive-rail-dark);
-      padding: 28px 22px 24px;
+      padding: 26px 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden; /* Strictly non-scrollable */
+      overflow: hidden;
       z-index: 50;
     }
+    .right-rail button,
+    .right-rail a {
+      font-family: var(--font-heading);
+    }
 
-    /* Subtle ochre vertical reading progress hairline along left edge of rail */
     .rail-progress-track {
       position: absolute;
       left: 0;
@@ -101,28 +144,28 @@
 
     .rail-identity {
       border-bottom: 1px solid var(--olive-rail-border);
-      padding-bottom: 16px;
+      padding-bottom: 14px;
+      flex-shrink: 0;
     }
     .monogram {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border: 1px solid rgba(217, 168, 78, 0.65);
       color: var(--ochre);
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
     }
     .rail-name {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 500;
+      font-size: 15.5px;
+      font-weight: 600;
       color: var(--rail-ink);
-      line-height: 1.25;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
     }
     .rail-role {
       font-size: 12px;
@@ -133,40 +176,29 @@
 
     .rail-nav {
       list-style: none;
-      margin: 14px 0;
+      margin: 12px 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .rail-nav a {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 6px 8px;
+      display: block;
+      padding: 6px 10px;
       color: var(--rail-muted);
       text-decoration: none;
       font-size: 13.5px;
       border-left: 2px solid transparent;
       transition: all 0.15s ease;
     }
-    .rail-nav a .nav-idx {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      opacity: 0.7;
-    }
     .rail-nav a:hover {
       color: var(--rail-ink);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
     .rail-nav a.active {
       color: var(--rail-ink);
-      font-weight: 500;
+      font-weight: 600;
       border-left-color: var(--ochre);
-      background: rgba(255, 255, 255, 0.07);
-    }
-    .rail-nav a.active .nav-idx {
-      color: var(--ochre);
-      opacity: 1;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .rail-footer {
@@ -174,7 +206,8 @@
       padding-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      flex-shrink: 0;
     }
     .rail-cv-btn {
       display: block;
@@ -183,9 +216,9 @@
       background: var(--ochre);
       color: #1A1F0D;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       transition: opacity 0.15s ease;
     }
     .rail-cv-btn:hover {
@@ -193,11 +226,11 @@
       color: #1A1F0D;
     }
     .rail-copy-email {
+      width: 100%;
       background: transparent;
       border: 1px solid var(--olive-rail-border);
       color: var(--rail-ink);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 11.5px;
       padding: 6px 8px;
       cursor: pointer;
       text-align: left;
@@ -211,7 +244,7 @@
     .rail-socials {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 6px 12px;
       font-size: 12px;
     }
     .rail-socials a {
@@ -222,38 +255,47 @@
 
     /* Mobile floating Menu button (zero top header bar) */
     .mobile-menu-btn {
+      font-family: var(--font-heading);
       display: none;
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
       z-index: 60;
       background: var(--olive-rail);
       color: var(--rail-ink);
-      border: 1px solid rgba(217, 168, 78, 0.45);
-      padding: 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      border: 1px solid rgba(217, 168, 78, 0.55);
+      padding: 9px 14px;
+      min-height: 40px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      align-items: center;
+      gap: 7px;
     }
     .mobile-close-btn {
       display: none;
       position: absolute;
-      top: 14px;
+      top: max(12px, env(safe-area-inset-top));
       right: 14px;
+      width: 38px;
+      height: 38px;
       background: transparent;
-      border: none;
+      border: 1px solid var(--olive-rail-border);
       color: var(--rail-ink);
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1;
       cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
     .mobile-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(24, 24, 21, 0.42);
+      background: rgba(24, 24, 21, 0.48);
+      backdrop-filter: blur(2px);
       z-index: 45;
     }
     .mobile-backdrop.open { display: block; }
@@ -261,15 +303,18 @@
     /* ================= MAIN SCROLLABLE CONTENT ================= */
     main {
       margin-right: var(--rail-w);
+      min-width: 0;
     }
 
     .band {
-      padding: 58px 48px;
+      padding: clamp(38px, 5.5vw, 58px) clamp(18px, 4.5vw, 48px);
       border-bottom: 1px solid var(--hairline);
     }
     .band-inner {
       max-width: 780px;
+      width: 100%;
       margin: 0 auto;
+      min-width: 0;
     }
 
     .band-cream { background: var(--band-cream); }
@@ -283,57 +328,58 @@
       align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 12px 18px;
       margin-bottom: 24px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--hairline);
     }
     .section-title {
-      font-family: var(--font-serif);
-      font-size: 25px;
-      font-weight: 500;
+      font-size: clamp(20px, 2.3vw, 23px);
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--ink);
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .section-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-terracotta);
-      font-weight: 500;
     }
 
-    /* ================= 01 ABOUT / HERO ================= */
-    #about { padding-top: 64px; }
+    /* Clean Empty-State Placeholder */
+    .empty-state {
+      color: var(--ink-muted);
+      font-size: 15px;
+      font-style: italic;
+    }
+
+    /* ================= ABOUT / HERO ================= */
+    #about {
+      padding-top: clamp(46px, 6vw, 64px);
+    }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 164px;
-      gap: 36px;
+      grid-template-columns: minmax(0, 1fr) var(--portrait-size);
+      gap: 32px;
       align-items: start;
     }
+    .hero-grid > * { min-width: 0; }
+
     .hero-name {
-      font-family: var(--font-serif);
-      font-size: 40px;
-      font-weight: 500;
-      line-height: 1.12;
-      letter-spacing: -0.015em;
+      font-size: clamp(27px, 3.8vw, 36px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
     .hero-subtitle {
       margin-top: 8px;
-      font-size: 15px;
+      font-size: clamp(15px, 1.5vw, 16.5px);
       color: var(--accent-olive);
-      font-weight: 500;
+      font-weight: 700;
     }
     .hero-meta {
-      margin-top: 3px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      margin-top: 4px;
+      font-size: 13.5px;
       color: var(--ink-muted);
+      line-height: 1.5;
     }
     .hero-bio {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -344,15 +390,15 @@
       padding: 12px 15px;
       border-left: 3px solid var(--accent-terracotta);
       background: rgba(158, 61, 38, 0.05);
-      font-size: 14.5px;
+      font-size: 14.8px;
       color: var(--ink);
     }
     .hero-links {
       margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 14px;
+      gap: 10px 16px;
+      font-size: 14.5px;
       align-items: center;
     }
     .inline-btn {
@@ -365,33 +411,39 @@
       text-decoration-color: rgba(74, 93, 35, 0.35);
       text-underline-offset: 3px;
       cursor: pointer;
+      text-align: left;
+      overflow-wrap: anywhere;
     }
     .inline-btn:hover { color: var(--accent-terracotta); }
 
+    /* Circular Portrait Frame */
     .portrait-wrap {
-      width: 164px;
-      height: 196px;
-      border: 1px solid var(--hairline);
+      width: var(--portrait-size);
+      height: var(--portrait-size);
+      border-radius: 50%;
+      border: 2px solid rgba(74, 93, 35, 0.22);
       background: var(--band-sage);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .portrait-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
     }
     .portrait-fallback {
-      font-family: var(--font-serif);
-      font-size: 46px;
+      font-size: 38px;
+      font-weight: 700;
       color: var(--accent-olive);
       letter-spacing: 0.04em;
     }
 
-    /* ================= 02 UPDATES ================= */
+    /* ================= UPDATES ================= */
     .updates-list {
       list-style: none;
       display: flex;
@@ -400,53 +452,56 @@
     }
     .update-item {
       display: grid;
-      grid-template-columns: 96px 1fr;
+      grid-template-columns: 96px minmax(0, 1fr);
       gap: 14px;
       align-items: baseline;
     }
     .update-item.hidden-item { display: none; }
     .update-date {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--accent-olive);
-      font-weight: 500;
     }
     .update-text { color: var(--ink-soft); }
+
     .toggle-more-btn {
       margin-top: 16px;
       background: transparent;
       border: 1px solid rgba(74, 93, 35, 0.35);
       color: var(--accent-olive);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
       cursor: pointer;
     }
     .toggle-more-btn:hover { background: rgba(74, 93, 35, 0.08); }
 
-    /* ================= 03 PROJECTS ================= */
+    /* ================= PROJECTS ================= */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      max-width: 100%;
     }
     .filter-group {
       display: inline-flex;
-      gap: 4px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
     .filter-sep {
       color: var(--ink-muted);
-      margin: 0 4px;
+      margin: 0 2px;
       font-size: 12px;
     }
     .chip-btn {
       background: transparent;
       border: 1px solid var(--hairline);
       color: var(--ink-soft);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 5px 10px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -455,6 +510,7 @@
       background: var(--olive-rail);
       border-color: var(--olive-rail);
       color: var(--rail-ink);
+      font-weight: 700;
     }
 
     .item-list {
@@ -465,53 +521,57 @@
     .entry-row {
       padding-bottom: 22px;
       border-bottom: 1px solid var(--hairline);
+      min-width: 0;
     }
     .entry-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .entry-meta-line {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      gap: 6px 8px;
+      margin-bottom: 5px;
+      font-size: 13px;
       color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
     }
     .cat-tag {
       color: var(--accent-terracotta);
       background: rgba(158, 61, 38, 0.08);
-      padding: 1px 7px;
-      font-weight: 500;
+      padding: 1px 8px;
+      font-weight: 700;
+      font-size: 12.5px;
     }
     .entry-title {
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 500;
+      font-size: clamp(16.5px, 1.8vw, 18px);
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .entry-summary {
       margin-top: 6px;
       color: var(--ink-soft);
-      font-size: 14.8px;
+      font-size: 15px;
     }
     .stack-line {
       margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent-slate);
+      line-height: 1.5;
     }
     .action-row {
-      margin-top: 10px;
+      margin-top: 11px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
     .pill-link, .pill-toggle {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 3px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
       border: 1px solid rgba(74, 93, 35, 0.3);
       background: rgba(74, 93, 35, 0.04);
       color: var(--accent-olive);
@@ -529,69 +589,78 @@
       padding: 13px 15px;
       background: rgba(255, 255, 255, 0.65);
       border-left: 2px solid var(--accent-olive);
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-soft);
+      max-width: 100%;
+      overflow: hidden;
     }
     .drawer-box.open { display: block; }
     .bibtex-pre {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       overflow-x: auto;
       color: var(--ink);
       margin-bottom: 10px;
+      max-width: 100%;
+      line-height: 1.55;
     }
 
-    /* ================= 04 RESEARCH / WRITING ================= */
+    /* ================= RESEARCH / WRITING ================= */
     .authors-line {
       margin-top: 4px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--ink-muted);
     }
-    .authors-line strong { color: var(--ink); font-weight: 600; }
+    .authors-line strong { color: var(--ink); font-weight: 700; }
 
-    /* ================= 05 EXPERIENCE ================= */
+    /* ================= EXPERIENCE ================= */
     .exp-row {
       display: grid;
-      grid-template-columns: 155px 1fr;
+      grid-template-columns: 155px minmax(0, 1fr);
       gap: 18px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--hairline);
     }
+    .exp-row > * { min-width: 0; }
     .exp-row:last-child { border-bottom: none; padding-bottom: 0; }
     .exp-period {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--accent-slate);
-      padding-top: 3px;
+      padding-top: 2px;
     }
     .exp-role {
+      font-family: var(--font-heading);
       font-weight: 600;
       color: var(--ink);
       font-size: 15.5px;
+      line-height: 1.35;
     }
     .exp-org {
-      font-size: 14px;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--accent-olive);
       margin-top: 2px;
     }
     .exp-desc {
       margin-top: 6px;
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--ink-soft);
     }
 
-    /* ================= 06 COURSEWORK & SKILLS ================= */
+    /* ================= COURSEWORK & SKILLS ================= */
     .course-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
     }
     .sub-heading {
-      font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--accent-terracotta);
       margin-bottom: 12px;
     }
@@ -599,19 +668,21 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .course-list li {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--ink-soft);
-      display: flex;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
       gap: 10px;
+      align-items: baseline;
     }
     .course-code {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--accent-olive);
-      min-width: 56px;
     }
     .skills-list {
       display: flex;
@@ -619,17 +690,18 @@
       gap: 12px;
     }
     .skill-group-name {
+      font-family: var(--font-heading);
       font-weight: 600;
       font-size: 14px;
       color: var(--ink);
     }
     .skill-group-items {
-      font-size: 14px;
+      font-size: 14.8px;
       color: var(--ink-soft);
       margin-top: 2px;
     }
 
-    /* ================= 07 CONTACT & FOOTER ================= */
+    /* ================= CONTACT & FOOTER ================= */
     .contact-note {
       color: var(--ink-soft);
       max-width: 640px;
@@ -637,58 +709,124 @@
     .availability-pill {
       display: inline-block;
       margin-top: 14px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border: 1px solid rgba(74, 93, 35, 0.35);
       background: rgba(74, 93, 35, 0.07);
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent-olive);
+      line-height: 1.45;
     }
     .contact-actions {
       margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px 20px;
-      font-size: 14.5px;
+      font-size: 15px;
     }
     .page-footer {
       margin-top: 38px;
       padding-top: 16px;
       border-top: 1px solid var(--hairline);
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 13px;
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 8px 16px;
     }
 
-    /* ================= RESPONSIVE (<= 900px) ================= */
-    @media (max-width: 900px) {
-      main { margin-right: 0; }
-      .band { padding: 44px 22px; }
-      #about { padding-top: 56px; }
+    /* ================= BREAKPOINT 1: SMALL LAPTOPS ================= */
+    @media (max-width: 1150px) and (min-width: 961px) {
+      :root {
+        --rail-w: 205px;
+        --portrait-size: 160px;
+      }
+      .right-rail { padding: 22px 16px 18px; }
+      .hero-grid { gap: 24px; }
+    }
 
-      .mobile-menu-btn { display: block; }
-      .mobile-close-btn { display: block; }
+    /* ================= BREAKPOINT 2: SHORT DESKTOP SCREENS ================= */
+    @media (max-height: 720px) and (min-width: 961px) {
+      .right-rail { padding: 16px 18px 14px; }
+      .monogram { width: 30px; height: 30px; font-size: 12.5px; margin-bottom: 6px; }
+      .rail-identity { padding-bottom: 10px; }
+      .rail-role { font-size: 11px; }
+      .rail-nav { margin: 8px 0; gap: 1px; }
+      .rail-nav a { padding: 4px 10px; font-size: 12.8px; }
+      .rail-footer { padding-top: 10px; gap: 6px; }
+      .rail-cv-btn { padding: 6px 8px; font-size: 12px; }
+    }
+
+    /* ================= BREAKPOINT 3: TABLETS & MOBILE (<= 960px) ================= */
+    @media (max-width: 960px) {
+      :root { --portrait-size: 132px; }
+      main { margin-right: 0; }
+
+      .mobile-menu-btn { display: inline-flex; }
+      .mobile-close-btn { display: inline-flex; }
 
       .right-rail {
+        width: min(280px, 84vw);
         transform: translateX(100%);
-        transition: transform 0.22s ease;
-        width: 250px;
-        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        padding: max(22px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
+        box-shadow: -10px 0 32px rgba(0, 0, 0, 0.24);
+        overflow-y: auto;
       }
       .right-rail.open { transform: translateX(0); }
+      .rail-identity { padding-right: 42px; }
+      .rail-nav a { padding: 9px 10px; font-size: 14.5px; }
+      .rail-cv-btn, .rail-copy-email { padding: 10px 10px; }
 
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
+      #about {
+        padding-top: max(22px, env(safe-area-inset-top));
       }
-      .portrait-wrap { order: -1; width: 128px; height: 152px; }
-      .hero-name { font-size: 32px; }
-      .exp-row, .course-grid { grid-template-columns: 1fr; gap: 8px; }
-      .update-item { grid-template-columns: 84px 1fr; gap: 10px; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+      }
+      .portrait-wrap { order: -1; }
+      .portrait-fallback { font-size: 32px; }
+
+      .exp-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+      .course-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* ================= BREAKPOINT 4: PHONES (<= 560px) ================= */
+    @media (max-width: 560px) {
+      .band { padding: 34px 18px; }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .filter-sep { display: none; }
+      .filter-bar { gap: 8px 10px; }
+
+      .update-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed var(--hairline);
+      }
+      .update-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+      .pill-link, .pill-toggle, .chip-btn {
+        padding: 6px 10px;
+      }
+      .drawer-box { padding: 11px 12px; }
+      .page-footer {
+        flex-direction: column;
+        gap: 4px;
+      }
     }
 
     /* ================= CLEAN PRINT STYLESHEET ================= */
@@ -710,8 +848,10 @@
 </head>
 <body>
 
-  <!-- Mobile-only floating Menu button (no top header bar) -->
-  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">Menu</button>
+  <!-- Mobile-only floating Menu button (zero top header bar) -->
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation" aria-expanded="false">
+    <span>&#9776;</span><span>Menu</span>
+  </button>
   <div class="mobile-backdrop" id="mobileBackdrop"></div>
 
   <!-- Fixed, Non-Scrollable Solid Olive Right Navigation Rail -->
@@ -748,7 +888,7 @@
       const data = window.PORTFOLIO_DATA;
       if (!data) {
         document.getElementById("appMain").innerHTML =
-          '<section class="band band-cream"><div class="band-inner"><p>Could not load <code>data.js</code>. Make sure <code>data.js</code> is in the same folder as <code>main.html</code>.</p></div></section>';
+          '<section class="band band-cream"><div class="band-inner"><p>Could not load <code>data.js</code>. Make sure <code>data.js</code> is in the same folder as this HTML file.</p></div></section>';
         return;
       }
 
@@ -760,12 +900,18 @@
           .replace(/"/g, "&quot;");
 
       const p = data.profile;
+      const emptyLabel = esc(data.emptyText || "To be added.");
+      const updates = Array.isArray(data.updates) ? data.updates : [];
+      const projects = Array.isArray(data.projects) ? data.projects : [];
+      const research = Array.isArray(data.research) ? data.research : [];
+      const experience = Array.isArray(data.experience) ? data.experience : [];
+
       document.title = `${p.name} — Portfolio`;
 
       // Populate Right Olive Rail identity & footer
       document.getElementById("railMonogram").textContent = p.monogram || p.name.slice(0, 2).toUpperCase();
       document.getElementById("railName").textContent = p.name;
-      document.getElementById("railRole").textContent = `${p.role} · ${p.college}`;
+      document.getElementById("railRole").textContent = [p.role, p.college].filter(Boolean).join(" · ");
 
       const cvBtn = document.getElementById("railCvBtn");
       if (p.resumeUrl) {
@@ -782,45 +928,35 @@
         .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`)
         .join("");
 
-      // Determine active sections (auto-hides empty optional arrays)
       const sections = [
-        { id: "about",      label: "About",      band: "band-cream", show: true },
-        { id: "updates",    label: "Updates",    band: "band-sage",  show: Array.isArray(data.updates) && data.updates.length > 0 },
-        { id: "projects",   label: "Projects",   band: "band-cream", show: Array.isArray(data.projects) && data.projects.length > 0 },
-        { id: "research",   label: "Writing",    band: "band-sand",  show: Array.isArray(data.research) && data.research.length > 0 },
-        { id: "experience", label: "Experience", band: "band-slate", show: Array.isArray(data.experience) && data.experience.length > 0 },
-        { id: "coursework", label: "Coursework", band: "band-cream", show: data.coursework && ((data.coursework.courses?.length || 0) + (data.coursework.skills?.length || 0) > 0) },
-        { id: "contact",    label: "Contact",    band: "band-stone", show: true }
-      ].filter((s) => s.show);
+        { id: "about",      label: "About" },
+        { id: "updates",    label: "Updates" },
+        { id: "projects",   label: "Projects" },
+        { id: "research",   label: "Writing" },
+        { id: "experience", label: "Experience" },
+        { id: "coursework", label: "Coursework" },
+        { id: "contact",    label: "Contact" }
+      ];
 
-      // Build Right Rail Nav Links
+      // Build Right Rail Nav Links (no numbers)
       const railNav = document.getElementById("railNav");
       railNav.innerHTML = sections
-        .map((s, idx) => {
-          const num = String(idx + 1).padStart(2, "0");
-          return `<li><a href="#${s.id}" data-section="${s.id}"><span class="nav-idx">${num}</span><span>${s.label}</span></a></li>`;
-        })
+        .map((s) => `<li><a href="#${s.id}" data-section="${s.id}">${s.label}</a></li>`)
         .join("");
 
-      const numOf = (id) => {
-        const idx = sections.findIndex((s) => s.id === id);
-        return String(idx + 1).padStart(2, "0");
-      };
-
-      // Highlight user's own name inside co-author strings
       const formatAuthors = (authors = "") => {
         const safe = esc(authors);
         const safeName = esc(p.name);
         return safe.replaceAll(safeName, `<strong>${safeName}</strong>`);
       };
 
-      // Build Main Sections HTML
       const htmlParts = [];
 
-      // 01 ABOUT
+      // ABOUT
+      const fallbackMonogram = esc(p.monogram || p.name.slice(0, 2).toUpperCase());
       const photoMarkup = p.photo
-        ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'portrait-fallback\\'>${esc(p.monogram || p.name.slice(0,2))}</span>';" />`
-        : `<span class="portrait-fallback">${esc(p.monogram || p.name.slice(0, 2))}</span>`;
+        ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" onerror="this.remove(); this.parentElement.innerHTML='<span class=\\'portrait-fallback\\'>${fallbackMonogram}</span>';" />`
+        : `<span class="portrait-fallback">${fallbackMonogram}</span>`;
 
       htmlParts.push(`
         <section class="band band-cream" id="about">
@@ -828,7 +964,7 @@
             <div>
               <h1 class="hero-name">${esc(p.name)}</h1>
               <div class="hero-subtitle">${esc(p.role)}</div>
-              <div class="hero-meta">${esc(p.college)} · ${esc(p.batch)} · ${esc(p.location)}</div>
+              <div class="hero-meta">${[p.college, p.batch, p.location].filter(Boolean).map(esc).join(" · ")}</div>
               <div class="hero-bio">
                 ${(p.bio || []).map((para) => `<p>${esc(para)}</p>`).join("")}
               </div>
@@ -844,17 +980,17 @@
         </section>
       `);
 
-      // 02 UPDATES
-      if (sections.some((s) => s.id === "updates")) {
-        const hasExtra = data.updates.length > 4;
-        htmlParts.push(`
-          <section class="band band-sage" id="updates">
-            <div class="band-inner">
-              <div class="section-head">
-                <h2 class="section-title"><span class="section-num">${numOf("updates")}</span> Updates</h2>
-              </div>
+      // UPDATES
+      const hasExtraUpdates = updates.length > 4;
+      htmlParts.push(`
+        <section class="band band-sage" id="updates">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Updates</h2>
+            </div>
+            ${updates.length > 0 ? `
               <ul class="updates-list" id="updatesList">
-                ${data.updates
+                ${updates
                   .map((u, i) => `
                     <li class="update-item ${i >= 4 ? "hidden-item" : ""}">
                       <span class="update-date">${esc(u.date)}</span>
@@ -862,24 +998,24 @@
                     </li>`)
                   .join("")}
               </ul>
-              ${hasExtra ? `<button class="toggle-more-btn" id="toggleUpdatesBtn">Show earlier (${data.updates.length - 4})</button>` : ""}
-            </div>
-          </section>
-        `);
-      }
+              ${hasExtraUpdates ? `<button class="toggle-more-btn" id="toggleUpdatesBtn">Show earlier (${updates.length - 4})</button>` : ""}
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+      `);
 
-      // 03 PROJECTS
-      if (sections.some((s) => s.id === "projects")) {
-        const categories = [...new Set(data.projects.map((pr) => pr.category).filter(Boolean))];
-        htmlParts.push(`
-          <section class="band band-cream" id="projects">
-            <div class="band-inner">
-              <div class="section-head">
-                <h2 class="section-title"><span class="section-num">${numOf("projects")}</span> Projects</h2>
+      // PROJECTS
+      const categories = [...new Set(projects.map((pr) => pr.category).filter(Boolean))];
+      htmlParts.push(`
+        <section class="band band-cream" id="projects">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Projects</h2>
+              ${projects.length > 0 ? `
                 <div class="filter-bar">
                   <div class="filter-group" id="scopeFilters">
                     <button class="chip-btn active" data-scope="selected">Selected</button>
-                    <button class="chip-btn" data-scope="all">All (${data.projects.length})</button>
+                    <button class="chip-btn" data-scope="all">All (${projects.length})</button>
                   </div>
                   ${categories.length > 1 ? `
                     <span class="filter-sep">/</span>
@@ -887,24 +1023,25 @@
                       <button class="chip-btn active" data-cat="All">All</button>
                       ${categories.map((c) => `<button class="chip-btn" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
                     </div>` : ""}
-                </div>
-              </div>
-              <div class="item-list" id="projectsList"></div>
+                </div>` : ""}
             </div>
-          </section>
-        `);
-      }
+            ${projects.length > 0
+              ? `<div class="item-list" id="projectsList"></div>`
+              : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+      `);
 
-      // 04 RESEARCH / WRITING
-      if (sections.some((s) => s.id === "research")) {
-        htmlParts.push(`
-          <section class="band band-sand" id="research">
-            <div class="band-inner">
-              <div class="section-head">
-                <h2 class="section-title"><span class="section-num">${numOf("research")}</span> Research &amp; Writing</h2>
-              </div>
+      // RESEARCH & WRITING
+      htmlParts.push(`
+        <section class="band band-sand" id="research">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Research &amp; Writing</h2>
+            </div>
+            ${research.length > 0 ? `
               <div class="item-list">
-                ${data.research
+                ${research
                   .map((r, idx) => `
                     <article class="entry-row">
                       <div class="entry-meta-line">
@@ -928,21 +1065,21 @@
                     </article>`)
                   .join("")}
               </div>
-            </div>
-          </section>
-        `);
-      }
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+      `);
 
-      // 05 EXPERIENCE
-      if (sections.some((s) => s.id === "experience")) {
-        htmlParts.push(`
-          <section class="band band-slate" id="experience">
-            <div class="band-inner">
-              <div class="section-head">
-                <h2 class="section-title"><span class="section-num">${numOf("experience")}</span> Experience &amp; Campus Roles</h2>
-              </div>
+      // EXPERIENCE
+      htmlParts.push(`
+        <section class="band band-slate" id="experience">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Experience &amp; Campus Roles</h2>
+            </div>
+            ${experience.length > 0 ? `
               <div class="item-list">
-                ${data.experience
+                ${experience
                   .map((e) => `
                     <div class="exp-row">
                       <div class="exp-period">${esc(e.period)}</div>
@@ -954,52 +1091,52 @@
                     </div>`)
                   .join("")}
               </div>
-            </div>
-          </section>
-        `);
-      }
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+      `);
 
-      // 06 COURSEWORK & SKILLS
-      if (sections.some((s) => s.id === "coursework")) {
-        htmlParts.push(`
-          <section class="band band-cream" id="coursework">
-            <div class="band-inner">
-              <div class="section-head">
-                <h2 class="section-title"><span class="section-num">${numOf("coursework")}</span> Coursework &amp; Tools</h2>
-              </div>
+      // COURSEWORK & SKILLS
+      const courses = data.coursework?.courses || [];
+      const skills = data.coursework?.skills || [];
+      htmlParts.push(`
+        <section class="band band-cream" id="coursework">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Coursework &amp; Tools</h2>
+            </div>
+            ${(courses.length + skills.length) > 0 ? `
               <div class="course-grid">
                 <div>
                   <div class="sub-heading">Selected Courses</div>
-                  <ul class="course-list">
-                    ${(data.coursework.courses || [])
-                      .map((c) => `<li><span class="course-code">${esc(c.code)}</span><span>${esc(c.name)}</span></li>`)
-                      .join("")}
-                  </ul>
+                  ${courses.length > 0 ? `
+                    <ul class="course-list">
+                      ${courses.map((c) => `<li><span class="course-code">${esc(c.code)}</span><span>${esc(c.name)}</span></li>`).join("")}
+                    </ul>` : `<p class="empty-state">${emptyLabel}</p>`}
                 </div>
                 <div>
                   <div class="sub-heading">Technical Stack</div>
-                  <div class="skills-list">
-                    ${(data.coursework.skills || [])
-                      .map((sk) => `
+                  ${skills.length > 0 ? `
+                    <div class="skills-list">
+                      ${skills.map((sk) => `
                         <div>
                           <div class="skill-group-name">${esc(sk.group)}</div>
                           <div class="skill-group-items">${esc(sk.items)}</div>
-                        </div>`)
-                      .join("")}
-                  </div>
+                        </div>`).join("")}
+                    </div>` : `<p class="empty-state">${emptyLabel}</p>`}
                 </div>
               </div>
-            </div>
-          </section>
-        `);
-      }
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+      `);
 
-      // 07 CONTACT & FOOTER
+      // CONTACT & FOOTER
       htmlParts.push(`
         <section class="band band-stone" id="contact">
           <div class="band-inner">
             <div class="section-head">
-              <h2 class="section-title"><span class="section-num">${numOf("contact")}</span> Contact</h2>
+              <h2 class="section-title">Contact</h2>
             </div>
             <p class="contact-note">${esc(data.contact?.note || "")}</p>
             ${data.contact?.availability ? `<div class="availability-pill">${esc(data.contact.availability)}</div>` : ""}
@@ -1054,25 +1191,25 @@
           });
           toggleUpdatesBtn.textContent = expanded
             ? "Show less"
-            : `Show earlier (${data.updates.length - 4})`;
+            : `Show earlier (${updates.length - 4})`;
         });
       }
 
-      // Projects rendering & filtering
+      // Projects rendering & filtering (only when projects exist)
       const projectsList = document.getElementById("projectsList");
-      if (projectsList) {
+      if (projectsList && projects.length > 0) {
         let activeScope = "selected";
         let activeCat = "All";
 
         function renderProjects() {
-          const filtered = data.projects.filter((pr) => {
+          const filtered = projects.filter((pr) => {
             const scopeMatch = activeScope === "all" || pr.selected;
             const catMatch = activeCat === "All" || pr.category === activeCat;
             return scopeMatch && catMatch;
           });
 
           if (!filtered.length) {
-            projectsList.innerHTML = '<p style="color: var(--ink-muted); font-size: 14px;">No projects match this filter.</p>';
+            projectsList.innerHTML = '<p class="empty-state">No projects match this filter.</p>';
             return;
           }
 
@@ -1129,7 +1266,7 @@
         }
         const bibBtn = e.target.closest(".copy-bib-btn");
         if (bibBtn) {
-          const item = data.research[Number(bibBtn.dataset.bibIdx)];
+          const item = research[Number(bibBtn.dataset.bibIdx)];
           if (item?.bibtex) copyText(item.bibtex, bibBtn, "Copy BibTeX");
         }
       });
@@ -1156,19 +1293,35 @@
       }
 
       window.addEventListener("scroll", updateScrollUI, { passive: true });
+      window.addEventListener("resize", updateScrollUI, { passive: true });
       updateScrollUI();
 
-      // Mobile drawer controls
+      // Mobile drawer controls with body scroll-lock
       const rail = document.getElementById("rightRail");
       const backdrop = document.getElementById("mobileBackdrop");
-      const openDrawer = () => { rail.classList.add("open"); backdrop.classList.add("open"); };
-      const closeDrawer = () => { rail.classList.remove("open"); backdrop.classList.remove("open"); };
+      const menuBtn = document.getElementById("mobileMenuBtn");
 
-      document.getElementById("mobileMenuBtn").addEventListener("click", openDrawer);
+      const openDrawer = () => {
+        rail.classList.add("open");
+        backdrop.classList.add("open");
+        document.body.classList.add("drawer-open");
+        menuBtn.setAttribute("aria-expanded", "true");
+      };
+      const closeDrawer = () => {
+        rail.classList.remove("open");
+        backdrop.classList.remove("open");
+        document.body.classList.remove("drawer-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      };
+
+      menuBtn.addEventListener("click", openDrawer);
       document.getElementById("mobileCloseBtn").addEventListener("click", closeDrawer);
       backdrop.addEventListener("click", closeDrawer);
       navLinks.forEach((a) => a.addEventListener("click", closeDrawer));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 960) closeDrawer();
+      });
     })();
   </script>
 </body>
