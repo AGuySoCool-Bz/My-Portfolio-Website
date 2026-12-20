@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="appMain"></main>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const ctx = PortfolioUI.init("experience", "Experience");
+      if (!ctx) return;
+
+      const { data, p, emptyLabel, main } = ctx;
+      const { esc, renderFooterBand } = PortfolioUI;
+
+      const projects = Array.isArray(data.projects) ? data.projects : [];
+      const experience = Array.isArray(data.experience) ? data.experience : [];
+      const categories = [...new Set(projects.map((pr) => pr.category).filter(Boolean))];
+
+      main.innerHTML = `
+        <section class="band band-cream page-header">
+          <div class="band-inner">
+            <h1 class="page-title">Projects &amp; Experience</h1>
+          </div>
+        </section>
+
+        <section class="band band-slate">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Experience &amp; Campus Roles</h2>
+            </div>
+            ${experience.length > 0 ? `
+              <div class="item-list">
+                ${experience.map((e) => `
+                  <div class="exp-row">
+                    <div class="exp-period">${esc(e.period)}</div>
+                    <div>
+                      <div class="exp-role">${esc(e.role)}</div>
+                      <div class="exp-org">${esc(e.org)}</div>
+                      <p class="exp-desc">${esc(e.description)}</p>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+
+        <section class="band band-cream band-grow">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Projects</h2>
+              ${projects.length > 0 ? `
+                <div class="filter-bar">
+                  <div class="filter-group" id="scopeFilters">
+                    <button class="chip-btn active" data-scope="selected">Selected</button>
+                    <button class="chip-btn" data-scope="all">All (${projects.length})</button>
+                  </div>
+                  ${categories.length > 1 ? `
+                    <span class="filter-sep">/</span>
+                    <div class="filter-group" id="catFilters">
+                      <button class="chip-btn active" data-cat="All">All</button>
+                      ${categories.map((c) => `<button class="chip-btn" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+                    </div>` : ""}
+                </div>` : ""}
+            </div>
+            ${projects.length > 0
+              ? `<div class="item-list" id="projectsList"></div>`
+              : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+
+        ${renderFooterBand(p)}
+      `;
+
+      const projectsList = document.getElementById("projectsList");
+      if (projectsList && projects.length > 0) {
+        let activeScope = "selected";
+        let activeCat = "All";
+
+        function renderProjects() {
+          const filtered = projects.filter((pr) => {
+            const scopeMatch = activeScope === "all" || pr.selected;
+            const catMatch = activeCat === "All" || pr.category === activeCat;
+            return scopeMatch && catMatch;
+          });
+
+          if (!filtered.length) {
+            projectsList.innerHTML = '<p class="empty-state">No projects match this filter.</p>';
+            return;
+          }
+
+          projectsList.innerHTML = filtered
+            .map((pr, idx) => `
+              <article class="entry-row">
+                <div class="entry-meta-line">
+                  ${pr.category ? `<span class="cat-tag">${esc(pr.category)}</span>` : ""}
+                  <span>${esc(pr.year)}</span>
+                </div>
+                <h3 class="entry-title">
+                  ${pr.url
+                    ? `<a href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(pr.title)}</a>`
+                    : esc(pr.title)}
+                </h3>
+                <p class="entry-summary">${esc(pr.summary)}</p>
+                ${pr.stack?.length ? `<div class="stack-line">${pr.stack.map(esc).join(" · ")}</div>` : ""}
+                <div class="action-row">
+                  ${pr.details ? `<button class="pill-toggle" data-drawer="proj-det-${idx}">[Details]</button>` : ""}
+                  ${(pr.links || []).map((l) => `<a class="pill-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                </div>
+                ${pr.details ? `<div class="drawer-box" id="proj-det-${idx}">${esc(pr.details)}</div>` : ""}
+              </article>`)
+            .join("");
+        }
+
+        renderProjects();
+
+        document.querySelectorAll("#scopeFilters .chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#scopeFilters .chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeScope = btn.dataset.scope;
+            renderProjects();
+          });
+        });
+
+        document.querySelectorAll("#catFilters .chip-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#catFilters .chip-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeCat = btn.dataset.cat;
+            renderProjects();
+          });
+        });
+
+        document.addEventListener("click", (e) => {
+          const toggleBtn = e.target.closest(".pill-toggle");
+          if (toggleBtn) {
+            const target = document.getElementById(toggleBtn.dataset.drawer);
+            if (target) {
+              target.classList.toggle("open");
+              toggleBtn.classList.toggle("open");
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

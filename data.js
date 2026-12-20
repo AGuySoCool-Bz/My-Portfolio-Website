@@ -27,6 +27,25 @@ window.PORTFOLIO_DATA = {
       { label: "LinkedIn", url: "https://linkedin.com/in/naman-kanyal-b2709b431/" }
     ]
   },
+  aboutPage: {
+    heading: "About Me",
+    lead: "A bit more about my background, academic path, and interests.",
+    bio: [
+      "Write your extended bio paragraphs here."
+    ],
+    education: [
+      {
+        period: "2025 – 2029 (Expected)",
+        degree: "B.Tech in Computer Science and Engineering",
+        institution: "Your College Name",
+        location: "City, India",
+        grade: "CGPA: X.XX / 10",
+        highlights: [
+          "Relevant focus areas or campus clubs."
+        ]
+      }
+    ]
+  },
 
   // Latest updates (first 4 show by default; older items collapse neatly)
   updates: [

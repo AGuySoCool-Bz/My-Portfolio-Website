@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Writing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="appMain"></main>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const ctx = PortfolioUI.init("writing", "Writing");
+      if (!ctx) return;
+
+      const { data, p, emptyLabel, main } = ctx;
+      const { esc, copyText, formatAuthors, renderFooterBand } = PortfolioUI;
+      const research = Array.isArray(data.research) ? data.research : [];
+
+      main.innerHTML = `
+        <section class="band band-cream page-header">
+          <div class="band-inner">
+            <h1 class="page-title">Research &amp; Writing</h1>
+          </div>
+        </section>
+
+        <section class="band band-sand band-grow">
+          <div class="band-inner">
+            ${research.length > 0 ? `
+              <div class="item-list">
+                ${research.map((r, idx) => `
+                  <article class="entry-row">
+                    <div class="entry-meta-line">
+                      <span class="cat-tag">${esc(r.venue)}</span>
+                      <span>${esc(r.year)}</span>
+                    </div>
+                    <h2 class="entry-title">
+                      ${r.url
+                        ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>`
+                        : esc(r.title)}
+                    </h2>
+                    ${r.authors ? `<div class="authors-line">${formatAuthors(r.authors, p.name)}</div>` : ""}
+                    ${r.tldr ? `<p class="entry-summary">${esc(r.tldr)}</p>` : ""}
+                    <div class="action-row">
+                      ${r.abstract ? `<button class="pill-toggle" data-drawer="abs-${idx}">[Abstract]</button>` : ""}
+                      ${r.bibtex ? `<button class="pill-toggle" data-drawer="bib-${idx}">[BibTeX]</button>` : ""}
+                      ${(r.links || []).map((l) => `<a class="pill-link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                    </div>
+                    ${r.abstract ? `<div class="drawer-box" id="abs-${idx}">${esc(r.abstract)}</div>` : ""}
+                    ${r.bibtex ? `
+                      <div class="drawer-box" id="bib-${idx}">
+                        <pre class="bibtex-pre">${esc(r.bibtex)}</pre>
+                        <button class="toggle-more-btn copy-bib-btn" data-bib-idx="${idx}">Copy BibTeX</button>
+                      </div>` : ""}
+                  </article>
+                `).join("")}
+              </div>
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+
+        ${renderFooterBand(p)}
+      `;
+
+      document.addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest(".pill-toggle");
+        if (toggleBtn) {
+          const target = document.getElementById(toggleBtn.dataset.drawer);
+          if (target) {
+            target.classList.toggle("open");
+            toggleBtn.classList.toggle("open");
+          }
+          return;
+        }
+        const bibBtn = e.target.closest(".copy-bib-btn");
+        if (bibBtn) {
+          const item = research[Number(bibBtn.dataset.bibIdx)];
+          if (item?.bibtex) copyText(item.bibtex, bibBtn, "Copy BibTeX");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

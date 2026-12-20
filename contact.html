@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="appMain"></main>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const ctx = PortfolioUI.init("contact", "Contact");
+      if (!ctx) return;
+
+      const { data, p, main } = ctx;
+      const { esc, copyText, renderFooterBand } = PortfolioUI;
+
+      main.innerHTML = `
+        <section class="band band-cream page-header band-grow">
+          <div class="band-inner">
+            <h1 class="page-title">Contact</h1>
+            ${data.contact?.note ? `<p class="contact-note">${esc(data.contact.note)}</p>` : ""}
+            ${data.contact?.availability ? `<div class="availability-pill">${esc(data.contact.availability)}</div>` : ""}
+
+            <div class="contact-card">
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <div><button class="inline-btn" id="contactCopyEmail">${esc(p.email)}</button></div>
+              </div>
+              ${p.location ? `
+                <div class="contact-row">
+                  <span class="contact-label">Location</span>
+                  <div>${esc(p.location)}</div>
+                </div>` : ""}
+              ${p.resumeUrl ? `
+                <div class="contact-row">
+                  <span class="contact-label">Resume</span>
+                  <div><a href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">Download / View PDF</a></div>
+                </div>` : ""}
+              ${(p.links && p.links.length) ? `
+                <div class="contact-row">
+                  <span class="contact-label">Profiles</span>
+                  <div class="contact-links">
+                    ${p.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+                  </div>
+                </div>` : ""}
+            </div>
+          </div>
+        </section>
+
+        ${renderFooterBand(p)}
+      `;
+
+      const contactEmail = document.getElementById("contactCopyEmail");
+      if (contactEmail) {
+        contactEmail.addEventListener("click", () => copyText(p.email, contactEmail, p.email));
+      }
+    })();
+  </script>
+</body>
+</html>

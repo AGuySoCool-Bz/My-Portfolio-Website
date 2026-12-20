@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="appMain"></main>
+
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      const ctx = PortfolioUI.init("about", "About");
+      if (!ctx) return;
+
+      const { data, p, emptyLabel, main } = ctx;
+      const { esc, renderFooterBand } = PortfolioUI;
+
+      const about = data.aboutPage || {};
+      const bioParas = Array.isArray(about.bio) && about.bio.length ? about.bio : (p.bio || []);
+      const education = Array.isArray(about.education) ? about.education : [];
+      const courses = data.coursework?.courses || [];
+      const skills = data.coursework?.skills || [];
+      const hasCoursework = courses.length + skills.length > 0;
+
+      main.innerHTML = `
+        <section class="band band-cream page-header">
+          <div class="band-inner">
+            <h1 class="page-title">${esc(about.heading || "About Me")}</h1>
+            ${about.lead ? `<div class="page-lead">${esc(about.lead)}</div>` : ""}
+            <div class="long-bio">
+              ${bioParas.length
+                ? bioParas.map((para) => `<p>${esc(para)}</p>`).join("")
+                : `<p class="empty-state">${emptyLabel}</p>`}
+            </div>
+          </div>
+        </section>
+
+        <section class="band band-sage ${hasCoursework ? "" : "band-grow"}">
+          <div class="band-inner">
+            <div class="section-head">
+              <h2 class="section-title">Education</h2>
+            </div>
+            ${education.length ? `
+              <div class="edu-list">
+                ${education.map((ed) => `
+                  <div class="edu-row">
+                    <div class="edu-period">${esc(ed.period)}</div>
+                    <div>
+                      <div class="edu-degree">${esc(ed.degree)}</div>
+                      <div class="edu-inst">${esc(ed.institution)}</div>
+                      <div class="edu-meta">${[ed.location, ed.grade].filter(Boolean).map(esc).join(" · ")}</div>
+                      ${Array.isArray(ed.highlights) && ed.highlights.length ? `
+                        <ul class="edu-highlights">
+                          ${ed.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}
+                        </ul>` : ""}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<p class="empty-state">${emptyLabel}</p>`}
+          </div>
+        </section>
+
+        ${hasCoursework ? `
+          <section class="band band-cream band-grow">
+            <div class="band-inner">
+              <div class="section-head">
+                <h2 class="section-title">Coursework &amp; Tools</h2>
+              </div>
+              <div class="course-grid">
+                <div>
+                  <div class="sub-heading">Selected Courses</div>
+                  ${courses.length ? `
+                    <ul class="course-list">
+                      ${courses.map((c) => `<li><span class="course-code">${esc(c.code)}</span><span>${esc(c.name)}</span></li>`).join("")}
+                    </ul>` : `<p class="empty-state">${emptyLabel}</p>`}
+                </div>
+                <div>
+                  <div class="sub-heading">Technical Stack</div>
+                  ${skills.length ? `
+                    <div class="skills-list">
+                      ${skills.map((sk) => `
+                        <div>
+                          <div class="skill-group-name">${esc(sk.group)}</div>
+                          <div class="skill-group-items">${esc(sk.items)}</div>
+                        </div>`).join("")}
+                    </div>` : `<p class="empty-state">${emptyLabel}</p>`}
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ""}
+
+        ${renderFooterBand(p)}
+      `;
+    })();
+  </script>
+</body>
+</html>
