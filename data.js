@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
         degree: "Senior Secondary Education",
         institution: "Indirapuram Public School, Indirapuram",
         location: "Ghaziabad, UP",
-        grade: "Class XII - 97.2% (CBSE)\nClass X - 98.8% (CBSE)",
+        grade: "Class XII - 97.2% . Class X - 98.8% (CBSE)",
       }
     ]
   },
