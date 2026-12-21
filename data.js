@@ -153,6 +153,12 @@ window.PORTFOLIO_DATA = {
       role: "Core Member — Website Design and Tech Stack",
       org: "Student Development Council, IISER Bhopal",
       description: "To accelerate student growth at IISER Bhopal: placements, careers, leadership, and entrepreneurship."
+    },
+    {
+      period: "Sept 2026 – Present",
+      role: "Core Member — Campus Placement Cell",
+      org: "Placement Cell, IISER Bhopal",
+      description: "To provide placements and internship opportunities to students at IISER Bhopal."
     }
   ],
 
