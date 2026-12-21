@@ -23,7 +23,7 @@ window.PORTFOLIO_DATA = {
     focusLine: "Currently working under Prof. Dr. Vivek Deulkar on Reinforcement Learning and Deep Learning based projects.",
 
     links: [
-      { label: "GitHub", url: "https://github.com/AGuySoCool-Bz/" },
+      { label: "GitHub", url: "https://github.com/namanKanyal11" },
       { label: "LinkedIn", url: "https://linkedin.com/in/naman-kanyal-b2709b431/" }
     ]
   },
