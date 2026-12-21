@@ -49,9 +49,12 @@ window.PORTFOLIO_DATA = {
 
   // Latest updates (first 4 show by default; older items collapse neatly)
   updates: [
-    // { date: "Dec 2026", text: "Released v0.4 of TinyKV with write-ahead logging and crash-recovery benchmarks." },
-    // { date: "Oct 2026", text: "Selected as Teaching Assistant for Data Structures & Algorithms (CS201)." },
-    // { date: "Aug 2026", text: "Started my second year and joined the Campus Systems & AI Reading Group." },
+    { date: "Dec 2026", text: "Joined Learning and Decisions Lab, IISER Bhopal to work in Reinforcement Learning." },
+    { date: "Nov 2026", text: "Became Core Member of the Student Development Council, IISER Bhopal." },
+    { date: "Oct 2026", text: "Built an opportunities page for the Student Development Council website." },
+    { date: "Sept 2026", text: "Joined the Campus Placement Cell." },
+    { date: "Sept 2026", text: "Built a simple web app via Next.js for student attendance prediction." },
+    { date: "Aug 2026", text: "Started my second year." },
     // { date: "May 2026", text: "Built an interactive CPU cache visualizer used by 120+ first-year students." },
     // { date: "Feb 2026", text: "Won 2nd place at the Inter-College Systems Hackathon for a CLI profiler." }
   ],
