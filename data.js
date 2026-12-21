@@ -36,13 +36,17 @@ window.PORTFOLIO_DATA = {
     education: [
       {
         period: "2025 – 2029 (Expected)",
-        degree: "B.Tech in Computer Science and Engineering",
-        institution: "Your College Name",
-        location: "City, India",
-        grade: "CGPA: X.XX / 10",
-        highlights: [
-          "Relevant focus areas or campus clubs."
-        ]
+        degree: "B.Tech in Data Science and Engineering",
+        institution: "Indian Institute of Science Education and Research, Bhopal",
+        location: "Bhopal, India",
+        grade: "CGPA: 8.58 / 10",
+      },
+      {
+        period: "2013 - 2025",
+        degree: "Senior Secondary Education",
+        institution: "Indirapuram Public School, Indirapuram",
+        location: "Ghaziabad, UP",
+        grade: "Class XII - 97.2% (CBSE)\nClass X - 98.8% (CBSE)",
       }
     ]
   },
