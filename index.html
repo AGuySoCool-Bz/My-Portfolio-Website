@@ -7,13 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <main id="appMain"></main>
 
-  <script src="data.js"></script>
-  <script src="layout.js"></script>
+  <script src="/data.js"></script>
+  <script src="/layout.js"></script>
   <script>
     (function () {
       const ctx = PortfolioUI.init("home");
@@ -41,7 +41,7 @@
               </div>
               ${p.focusLine ? `<div class="hero-focus">${esc(p.focusLine)}</div>` : ""}
               <div class="hero-links">
-                <a href="about.html">More about me &rarr;</a>
+                <a href="/about/">More about me &rarr;</a>
                 <button class="inline-btn" id="heroCopyEmail">${esc(p.email)}</button>
                 ${p.resumeUrl ? `<a href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">Resume (PDF)</a>` : ""}
                 ${(p.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}

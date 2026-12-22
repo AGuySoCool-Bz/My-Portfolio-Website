@@ -68,11 +68,11 @@ window.PortfolioUI = (function () {
     document.title = pageTitlePrefix ? `${pageTitlePrefix} — ${p.name}` : `${p.name} — Portfolio`;
 
     const navItems = [
-      { key: "home",       href: "index.html",      label: "Home" },
-      { key: "about",      href: "about.html",      label: "About" },
-      { key: "experience", href: "experience.html", label: "Experience" },
-      { key: "writing",    href: "writing.html",    label: "Writing" },
-      { key: "contact",    href: "contact.html",    label: "Contact" }
+      { key: "home", href: "/", label: "Home" },
+      { key: "about", href: "/about/", label: "About" },
+      { key: "experience", href: "/experience/", label: "Experience" },
+      { key: "writing", href: "/writing/", label: "Writing" },
+      { key: "contact", href: "/contact/", label: "Contact" }
     ];
 
     const monogram = esc(p.monogram || p.name.slice(0, 2).toUpperCase());
@@ -95,7 +95,7 @@ window.PortfolioUI = (function () {
         <button class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close navigation">&times;</button>
 
         <div class="rail-identity">
-          <a class="rail-identity-link" href="index.html">
+          <a class="rail-identity-link" href="/">
             <div class="monogram">${monogram}</div>
             <div class="rail-name">${esc(p.name)}</div>
             <div class="rail-role">${roleLine}</div>
@@ -104,11 +104,11 @@ window.PortfolioUI = (function () {
 
         <ul class="rail-nav">
           ${navItems
-            .map(
-              (item) =>
-                `<li><a href="${item.href}" class="${item.key === activeKey ? "active" : ""}">${item.label}</a></li>`
-            )
-            .join("")}
+        .map(
+          (item) =>
+            `<li><a href="${item.href}" class="${item.key === activeKey ? "active" : ""}">${item.label}</a></li>`
+        )
+        .join("")}
         </ul>
 
         <div class="rail-footer">

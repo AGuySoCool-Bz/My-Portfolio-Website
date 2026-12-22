@@ -1,7 +1,3 @@
-// =========================================================================
-// PORTFOLIO DATA — Edit your details here. main.html reads this directly.
-// =========================================================================
-
 window.PORTFOLIO_DATA = {
     emptyText: "To be added.",
   profile: {
