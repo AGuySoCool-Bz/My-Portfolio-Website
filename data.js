@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
     bio: [
       "I am a second-year undergraduate studying Data Science and Engineering at IISER Bhopal. My interests sit at the intersection of programming, machine learning and data science. Along with that I enjoy pursuing Quantum Physics and Mathematics. I eventually want to pursue a career in research and development in the field of Machine Learning and Quantum Computing.",
     ],
-    focusLine: "Currently working under Prof. Dr. Vivek Deulkar on Reinforcement Learning and Deep Learning based projects.",
+    focusLine: "Currently working with Prof. Dr. Vivek Deulkar on Reinforcement Learning and Deep Learning based projects.",
 
     links: [
       { label: "GitHub", url: "https://github.com/namanKanyal11" },
